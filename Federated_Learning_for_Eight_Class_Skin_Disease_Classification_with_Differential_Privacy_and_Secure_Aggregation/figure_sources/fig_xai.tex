@@ -1,0 +1,44 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\definecolor{cg}{HTML}{1B4F9C}\definecolor{cr}{HTML}{B3261E}\definecolor{cb}{HTML}{4F8FD0}\definecolor{ct}{HTML}{1B4F9C}\definecolor{cy}{HTML}{4F8FD0}\definecolor{cp}{HTML}{1B4F9C}\definecolor{co}{HTML}{B3261E}
+\tikzset{
+  panel/.style={rounded corners=5pt,draw=#1,fill=#1!10,line width=0.8pt},
+  bx/.style={rounded corners=3pt,draw=black!55,fill=white,line width=0.5pt,align=center,font=\scriptsize,minimum height=0.9cm,inner sep=3pt,text width=3.9cm},
+  ttl/.style={font=\footnotesize\bfseries,anchor=north west},
+  ar/.style={-{Stealth[length=4pt]},line width=0.6pt,black!70}
+}
+\begin{document}
+\begin{tikzpicture}
+\draw[panel=cg] (0,0) rectangle (5.0,8.6);
+\node[ttl] at (0.12,8.5) {(a) Explanation set and models};
+\node[bx] (a1) at (2.5,7.2) {16 test originals\\two per class, drawn once\\with a fixed seed};
+\node[bx] (a2) at (2.5,5.6) {Whole image $x$ is explained\\crop view $x_c$ is held fixed};
+\node[bx] (a3) at (2.5,4.1) {Pixel level wrapper\\frozen DINOv3 L and DermFM Zero\\returns eight logits};
+\node[bx,fill=ct!10,text width=1.8cm] (a4) at (1.35,2.2) {Nonprivate\\head H1};
+\node[bx,fill=cr!8,text width=1.8cm] (a5) at (3.65,2.2) {Private DP FC\\$\varepsilon=3$};
+\node[font=\tiny,text width=4.2cm,align=center] at (2.5,0.75) {Target class is the predicted class\\wrapper checked against cached predictions};
+\draw[ar] (a1)--(a2); \draw[ar] (a2)--(a3); \draw[ar] (a3.south)--++(0,-0.3)-|(a4.north); \draw[ar] (a3.south)--++(0,-0.3)-|(a5.north);
+\draw[panel=co] (5.5,0) rectangle (10.5,8.6);
+\node[ttl] at (5.62,8.5) {(b) Five attribution methods};
+\node[bx] (b1) at (8.0,7.4) {Grad CAM, Grad CAM++\\last DINOv3 block, 14$\times$14 grid};
+\node[bx] (b2) at (8.0,6.0) {Integrated gradients\\black baseline, 128 steps\\completeness error reported};
+\node[bx] (b3) at (8.0,4.5) {LRP 0\\gradient times input\\conservation ratio reported};
+\node[bx] (b4) at (8.0,3.1) {Attention rollout\\head averaged, class token row};
+\node[bx,fill=co!10] (b5) at (8.0,1.4) {Saliency maps, 224$\times$224\\per image, method and model};
+\foreach \u in {b1,b2,b3,b4}{\draw[ar] (\u.south)--++(0,-0.0);}
+\draw[ar] (b1)--(b2)--(b3)--(b4)--(b5);
+\draw[panel=cp] (11.0,0) rectangle (16.0,8.6);
+\node[ttl] at (11.12,8.5) {(c) Checks on the explanations};
+\node[bx] (c1) at (13.5,7.3) {Faithfulness, ROAD style\\10 to 90 percent of pixels blurred\\gap equals LeRF minus MoRF};
+\node[bx] (c2) at (13.5,5.7) {Randomisation test\\last layer reinitialised\\Spearman correlation};
+\node[bx] (c3) at (13.5,4.2) {Localisation\\pointing game, energy in U Net mask\\lesion classes only};
+\node[bx] (c4) at (13.5,2.8) {Agreement\\Spearman correlation of\\private and nonprivate maps};
+\node[bx,dashed] (c5) at (13.5,1.2) {Global checks\\whole versus crop contribution\\padding share, lesion focus};
+\draw[ar] (5.0,4.3)--(5.5,4.3); \draw[ar] (10.5,4.3)--(11.0,4.3);
+\end{tikzpicture}
+\end{document}

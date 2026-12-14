@@ -1,0 +1,70 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\definecolor{pg}{HTML}{E8F1FB}\definecolor{pgb}{HTML}{1B4F9C}
+\definecolor{po}{HTML}{FBEAE8}\definecolor{pob}{HTML}{B3261E}
+\definecolor{pp}{HTML}{E8F1FB}\definecolor{ppb}{HTML}{1B4F9C}
+\definecolor{pt}{HTML}{DCEAF8}\definecolor{ptb}{HTML}{B3261E}
+\definecolor{py}{HTML}{E8F1FB}\definecolor{pyb}{HTML}{1B4F9C}
+\definecolor{bx}{HTML}{FFFFFF}
+\tikzset{
+  panel/.style={rounded corners=5pt,draw=#1,fill=#1!12,line width=0.8pt},
+  bx/.style={rounded corners=3pt,draw=black!55,fill=white,line width=0.5pt,align=center,font=\scriptsize,text width=3.15cm,minimum height=0.85cm,inner sep=2.5pt},
+  ttl/.style={font=\footnotesize\bfseries,anchor=north west},
+  ar/.style={-{Stealth[length=4pt]},line width=0.6pt,black!70}
+}
+\begin{document}
+\begin{tikzpicture}
+% panel geometry: width 3.5, gap 0.5, height 9.4
+\foreach \i/\c/\t in {0/pgb/{(a) Data and preprocessing},1/pob/{(b) Lesion segmentation},2/ppb/{(c) Frozen features},3/ptb/{(d) Federated classification},4/pyb/{(e) Evaluation}}{
+  \pgfmathsetmacro{\x}{\i*4.1}
+  \draw[panel=\c] (\x,0) rectangle (\x+3.6,9.6);
+  \node[ttl] at (\x+0.12,9.5) {\t};
+}
+% panel a
+\node[bx] (a1) at (1.8,8.2) {Two public collections\\29,464 images, 10 classes};
+\node[bx] (a2) at (1.8,7.0) {Cap nevi at 5,000\\26,497 originals};
+\node[bx] (a3) at (1.8,5.6) {Clean at 384 px\\hair removal, colour constancy,\\denoise, CLAHE, pad to 224};
+\node[bx] (a4) at (1.8,4.2) {Augment to 5,000 per class\\50,000 rows};
+\node[bx] (a5) at (1.8,2.95) {Dirichlet clients, $\alpha=0.5$\\3 clients, split 70/15/15};
+\node[bx] (a6) at (1.8,1.5) {Drop 2 classes on\\validation F1\\40,000 rows, 8 classes};
+\foreach \u/\v in {a1/a2,a2/a3,a3/a4,a4/a5,a5/a6}{\draw[ar] (\u) -- (\v);}
+% panel b
+\node[bx] (b1) at (5.9,8.2) {ISIC 2018 Task 1\\2,594 train, 100 val,\\1,000 test images};
+\node[bx] (b2) at (5.9,6.7) {U Net, ResNet 34 encoder\\test Dice 0.891, IoU 0.819};
+\node[bx] (b3) at (5.9,5.1) {Largest component, holes filled\\confidence gate 0.851\\area above 0.2\%};
+\node[bx] (b4) at (5.9,3.5) {Lesion crop, 224 px\\(accepted lesion images)};
+\node[bx] (b5) at (5.9,2.3) {Full frame, 224 px\\(rejected and nonlesion\\classes)};
+\draw[ar] (b1)--(b2); \draw[ar] (b2)--(b3); \draw[ar] (b3)--(b4);
+\draw[ar] (b3.east) -- ++(0.12,0) |- (b5.east);
+% panel c
+\node[bx] (c1) at (10.0,8.2) {Whole image $x_w$\\crop view $x_c$\\224$\times$224$\times$3};
+\node[bx] (c2) at (10.0,6.4) {DINOv3 L/16, frozen\\2,048 values per view};
+\node[bx] (c3) at (10.0,4.9) {DermFM Zero, frozen\\768 values per view};
+\node[bx] (c4) at (10.0,3.2) {Concatenate views\\and encoders\\$z$ has 5,632 values};
+\node[bx] (c5) at (10.0,1.5) {Winner of the validation\\bake off, chosen on\\validation rows only};
+\draw[ar] (c1)--(c2); \draw[ar] (c2)--(c3); \draw[ar] (c3)--(c4); \draw[ar] (c4)--(c5);
+% panel d
+\node[bx] (d1) at (14.1,8.2) {Three clients\\Dirichlet non IID\\images and features stay local};
+\node[bx,fill=pt] (d2) at (14.1,6.0) {Nonprivate head H1\\LayerNorm, MLP 1,024\\FedAvg, logit adjusted loss};
+\node[bx,fill=red!8] (d3) at (14.1,3.5) {Private DP FC head\\public PCA, $k$=1,024\\$T$=20 steps, $\varepsilon$=3\\secure aggregation};
+\node[bx,dashed] (d4) at (14.1,1.4) {Baselines F, V and B\\frozen encoders, nonprivate};
+\draw[ar] (d1)--(d2); \draw[ar] (d1.west) -- ++(-0.12,0) |- (d3.west);
+% panel e
+\node[bx] (e1) at (18.2,8.0) {Test rows read once\\accuracy, macro F1, AUROC\\Brier score, ECE\\melanoma sensitivity};
+\node[bx] (e2) at (18.2,5.8) {Paired bootstrap\\McNemar, Holm};
+\node[bx] (e3) at (18.2,3.9) {Explanations of the\\nonprivate and private\\models};
+\node[bx] (e4) at (18.2,1.9) {Seed intervals, calibration\\per class F1, confusion\\matrices};
+\draw[ar] (e1)--(e2); \draw[ar] (e2)--(e3); \draw[ar] (e3)--(e4);
+% inter panel arrows
+\draw[ar] (3.6,8.2)--(4.1,8.2);
+\draw[ar] (3.6,3.8) -- (4.1,3.8);
+\draw[ar] (7.7,3.0) -- (8.2,3.0);
+\draw[ar] (11.8,3.2) -- (12.3,3.2);
+\draw[ar] (15.9,4.5) -- (16.4,4.5);
+\end{tikzpicture}
+\end{document}

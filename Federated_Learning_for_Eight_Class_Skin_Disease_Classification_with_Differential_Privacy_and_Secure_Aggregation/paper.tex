@@ -1,0 +1,910 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                            %%
+%% IMPORTANT                                  %%
+%% -----------------------                    %%
+%% THIS FILE MUST BE COMPILED WITH PDFLATEX  %%
+%% Standard Latex does not work.              %%
+%%                                            %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% DO NOT MODIFY ANYTHING THAT FOLLOWS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Template for Elsevier CRC journal article
+% version 1.1-5p dated 18 January 2011
+
+% This file (c) 2010-2011 Elsevier Ltd.  Modifications may be freely made,
+% provided the edited file is saved under a different name
+
+% This file contains modifications for Procedia Computer Science
+% but may easily be adapted to other journals
+
+% Changes since version 1.0
+% - elsarticle class option changed from 1p to 3p (to better reflect CRC layout)
+% - this version uses option 5p for larger-format journals (text area 24.1 x 18.4 cm)
+
+%-----------------------------------------------------------------------------------
+
+%% This template uses the elsarticle.cls document class and the extension package ecrc.sty
+%% For full documentation on usage of elsarticle.cls, consult the documentation "elsdoc.pdf"
+%% Further resources available at http://www.elsevier.com/latex
+
+%-----------------------------------------------------------------------------------
+
+
+%% The '5p' and 'times' class options of elsarticle are used for Elsevier CRC
+\documentclass[5p,times,authoryear]{elsarticle}
+
+%% The `ecrc' package must be called to make the CRC functionality available
+%% ecrc_RIAI is the Elsevier ecrc package with modifications for the RIAI journal
+\usepackage{ecrc_RIAI}
+
+%% The ecrc package defines commands needed for running heads and logos.
+%% For running heads, you can set the journal name, the volume, the starting page and the authors
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Added by the RIAI Secretariat
+\usepackage[english]{babel}     % Language
+\usepackage[utf8]{inputenc}     % Input encoding
+\usepackage{amsmath}            % For equation references with \eqref
+\usepackage{epstopdf}           % To insert .eps figures when compiling with PDFLATEX
+\usepackage{flushend}           % To balance the columns on the last page
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% set the volume if you know. Otherwise `00'
+\volume{00}
+
+%% set the starting page if not 1
+\firstpage{1}
+
+%% Give the name of the journal
+\journalname{Ibero-American Journal of Automation and Industrial Informatics}
+
+%% The choice of journal logo is determined by the \jid and \jnltitlelogo commands.
+%% A user-supplied logo with the name <\jid>logo.pdf will be inserted if present.
+%% e.g. if \jid{yspmi} the system will look for a file yspmilogo.pdf
+%% Otherwise the content of \jnltitlelogo will be set between horizontal lines as a default logo
+
+%% Give the abbreviation of the Journal. Contast the Publisher if in doubt what this is.
+\jid{RIAI}
+
+%% Give a short journal name for the dummy logo (if needed)
+\jnltitlelogo{}
+
+%% Hereafter the template follows `elsarticle'.
+%% For more details see the existing template files elsarticle-template-harv.tex and elsarticle-template-num.tex.
+
+%% Elsevier CRC generally uses a numbered reference style
+%% For this, the conventions of elsarticle-template-num.tex should be followed (included below)
+%% If using BibTeX, use the style file elsarticle-num.bst
+
+%% End of ecrc-specific commands
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% if you have landscape tables
+\usepackage[figuresright]{rotating}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers after \end{frontmatter}.
+%% \usepackage{lineno}
+
+%% natbib.sty is loaded by default. However, natbib options can be
+%% provided with \biboptions{...} command. Following options are
+%% valid:
+
+%%   round  -  round parentheses are used (default)
+%%   square -  square brackets are used   [option]
+%%   curly  -  curly braces are used      {option}
+%%   angle  -  angle brackets are used    <option>
+%%   semicolon  -  multiple citations separated by semi-colon
+%%   colon  - same as semicolon, an earlier confusion
+%%   comma  -  separated by comma
+%%   numbers-  selects numerical citations
+%%   super  -  numerical citations as superscripts
+%%   sort   -  sorts multiple citations according to order in ref. list
+%%   sort&compress   -  like sort, but also compresses numerical citations
+%%   compress - compresses without sorting
+%%
+%% \biboptions{comma,round}
+
+\biboptions{comma,round}
+
+% put your own definitions here:
+%   \newcommand{\cZ}{\cal{Z}}
+%   \newtheorem{def}{Definition}[section]
+%   ...
+% add words to TeX's hyphenation exception list
+%\hyphenation{author another created financial paper re-commend-ed Post-Script}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,frame=single,framerule=0.3pt,rulecolor=\color{black!40},backgroundcolor=\color{black!3},breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,xleftmargin=2pt,xrightmargin=2pt,aboveskip=4pt,belowskip=4pt,numbers=none,language=Python,keywordstyle=\bfseries,commentstyle=\itshape\color{black!60}}
+
+%% START MODIFYING FROM HERE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Write the list of authors as it should appear in the article header
+%% Example \runauth{C.V. Radhakrishnan et al.}
+\runauth{}
+
+% declarations for front matter
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Federated Learning for Eight Class Skin Disease Classification\\with Differential Privacy and Secure Aggregation}
+
+\author[First]{}
+
+\address[First]{Department of Computer Science and Engineering, United International University, Dhaka, Bangladesh.}
+
+\begin{abstract}
+Skin photographs carry faces and scars, and sharing them between institutions is slow, therefore federated learning with a privacy guarantee offers a route to dermatology models that clinics can train together. We trained a three client federated classifier on 40,000 images of eight conditions, using frozen DINOv3 and DermFM Zero features from the whole image and from a U Net lesion crop, and the feature set was chosen on validation rows only. A nonprivate head reached a test macro F1 of 0.9831, and a private linear head trained with a noisy feature covariance and secure aggregation reached 0.9048 at $\varepsilon=3$ and $\delta=10^{-5}$. Distributed noise gave 0.0151 more macro F1 than local noise at the same budget, and paired bootstrap and McNemar tests with a Holm correction supported that difference and the 0.0500 gap to a model without noise. Explanations of the two models were compared with faithfulness, randomisation and localisation checks, and the maps of both models placed much of their energy on image padding for two classes. We therefore document the split, preprocessing and privacy accounting in full, and nevertheless the study gives a first view of how privacy noise changes what a model relies on in practice.
+
+\emph{Copyright {\copyright} 2026 CEA.}
+\end{abstract}
+
+\begin{keyword}
+federated learning \sep differential privacy \sep secure aggregation \sep skin disease classification \sep foundation models \sep explainability
+\end{keyword}
+
+\end{frontmatter}
+
+%% Article body
+\section{Introduction}\label{sec:intro}
+Skin disease places a heavy load on health systems, because the Global Burden of Disease Study 2021 counted 4.69 billion incident cases of skin and subcutaneous conditions and 41.9 million disability adjusted life years, and the World Health Organization ranks such conditions among the ten leading causes of disability \citep{who}. Dermatologists are few in many regions, and a deep network that sorts skin photographs could help decide who is seen first, however the images that train such a network are hard to pool, because a photograph can show a face, a tattoo or a scar and usually sits next to a diagnosis.
+
+Federated learning removes the need for a pooled archive, because each client trains a copy of the model on local images and sends only parameters to a server that averages them and returns a global model for the next round \citep{mcmahan17}. Does keeping images local make a system private, and what protects the updates that clients share with the server when the model is trained over many rounds and every round moves parameters that depend on the local images? Local storage alone does not give privacy, because shared updates can still reveal single training samples, and therefore two further tools are used, differential privacy that bounds how much one record can change what a model reveals \citep{dwork} and secure aggregation that hides each client update from the server \citep{bonawitz}.
+
+Pretrained vision models change the cost of privacy, because a frozen backbone leaves only a small head to train and a small head keeps the noise manageable, whereas the noise needed for a full network grows with every added parameter. A dermatology foundation model and a general model may give different features, and a lesion crop may add information that the whole image lacks, however the accuracy that a private head gives up on such features at a fixed budget have not been measured on skin images in the studies we reviewed. We therefore asked how much macro F1 a private head loses at a fixed privacy budget, whether noise added locally or in shares through secure aggregation costs less, and whether the explanations of a private model deserve the same trust as those of a nonprivate model.
+
+The paper makes five contributions to private federated learning on skin images, and each contribution is listed here together with the part of the method that supports the contribution in the sections below.
+\begin{enumerate}
+\item A three client federated pipeline for eight skin conditions is described with a documented cleaning, augmentation and lesion segmentation protocol, and the client partition is fixed by a seeded manifest, and every run can therefore be repeated exactly.
+\item Frozen DINOv3 large and DermFM Zero features from the whole image and from a lesion crop are compared on validation data only, and the winning combination feeds both the nonprivate and the private head.
+\item A private linear head trained with a noisy covariance preconditioner is evaluated through secure aggregation at budgets from 1 to 64, and the headline budget is taken at the knee of the validation curve.
+\item Local and distributed noise addition are compared at matched budgets with paired bootstrap and McNemar tests and a Holm correction, and the cost of privacy is measured against the same pipeline without noise.
+\item Explanations of the private and nonprivate models are compared with faithfulness, randomisation, localisation and agreement checks on the same test images, and the checks cover five attribution methods and a padding share analysis.
+\end{enumerate}
+Section~\ref{sec:lit} reviews the literature, Section~\ref{sec:methods} describes the data and methods, Section~\ref{sec:results} reports the results, Section~\ref{sec:disc} discusses the findings and their limits, Section~\ref{sec:pending} lists experiments that are still pending, and Section~\ref{sec:concl} concludes the study.
+
+\section{Literature Review}\label{sec:lit}
+\subsection{Federated optimization and heterogeneity}
+Federated averaging is the usual baseline in medical federated studies, because each client trains the shared model for a few local epochs, the server averages the returned parameters, and the cycle repeats while raw data never leave the client and communication stays low. \citet{mcmahan17} introduced the procedure for deep networks and reported that accuracy can drift when client data are not independent and identically distributed, and the procedure alone gives no formal privacy guarantee.
+
+Clients in cross silo medical work differ in acquisition device, patient population and class balance, and a Dirichlet draw over class proportions is a common way to simulate such drift, where a lower concentration gives more extreme clients. \citet{flamby} built FLamby, a benchmark that includes Fed ISIC2019 with 23,247 skin lesion images spread over six clients that match data centers, and the skin task uses dermoscopic images with splits fixed by the original centers and mostly measures utility. \citet{fedprox} added a proximal term to the local objective to limit drift, and the same remedy was applied to skin lesion classification together with token pruning in \citep{fedswin}, however neither study examines how heterogeneity interacts with privacy noise.
+
+\subsection{Differential privacy for deep and federated learning}
+A formal privacy guarantee has to hold whatever the attacker knows, and differential privacy provides one by bounding the affect of any single record on an output, at the price of noise and therefore of accuracy \citep{dwork}. \citet{abadi} made the idea practical for deep networks by clipping the gradient of each sample and adding Gaussian noise, while an accountant tracks the total cost and returns explicit values of $\varepsilon$ and $\delta$, and R\'enyi accounting composes the cost over many steps more tightly \citep{mironov}, and zero concentrated differential privacy offers a simple conversion to $(\varepsilon,\delta)$ for Gaussian releases \citep{bun}.
+
+The cost of noise grows with the number of trainable parameters and shrinks with the amount of data, and \citet{mehta} showed that a private linear head trained with a noisy feature covariance as preconditioner beat DP Adam at strict budgets on image classification from frozen features, and the present study adopts that recipe.
+
+Federated variants clip and noise client updates to give user level protection, and \citet{mcmahan18} trained large recurrent language models with little loss when many users take part, however the evidence comes from text and a huge user population and does not carry over to images or to a few clients with limited data. \citet{mohammadi} reviewed 74 studies of differential privacy in medical deep learning and found that budgets near $\varepsilon=10$ often kept imaging performance clinically acceptable, whereas budgets near 1 often cost much accuracy on small or heterogeneous datasets, and the review adds that privacy noise can widen gaps between patient subgroups although the review says nothing specific about dermatology.
+
+The unit of protection matters as well, because a record level guarantee protects a patient who has several images less strongly than the stated $\varepsilon$ suggests \citep{malekzadeh}, and the same holds when one image has many augmented copies.
+
+\subsection{Secure aggregation and system level protection}
+Secure aggregation protects each client update while the server aggregates, and \citet{bonawitz} showed that the server learns the sum and not the individual contributions, and \citet{bell} gave a single server form with polylogarithmic overhead that scales to many clients. Secure aggregation adds no noise and gives no guarantee in $\varepsilon$ and $\delta$, and an aggregated model can still leak information about training data, therefore the two tools are paired when both properties matter, and \citet{malekzadeh} joined federated learning, DP SGD and secure aggregation to give record level differential privacy on medical data.
+
+\subsection{Federated learning for skin disease images}
+Federated learning is practical for skin images, and the studies fall into three groups, and the first group adds a privacy mechanism, and in \citet{digital}, a convolutional network for skin lesion diagnosis was trained with an asynchronous weighted scheme and a Laplace mechanism that helps when clients are slow or unequal, although the abstract reports no complete accounting over the run.
+
+The second group addresses heterogeneity, efficiency or fairness, and \citet{fedswin} made classification more efficient with FedProx and token pruning on HAM10000 and ISIC data, and \citet{fedcial} used color invariant adversarial learning to reduce skin tone bias on Fitzpatrick17k, a dataset with known label and duplication problems \citep{abhishek}, and neither study gives a differential privacy guarantee.
+
+The third group shows what federated training can reach, and \citet{laso} built a federated melanoma system for clinical images that reached 89.1 percent accuracy and an AUC of 0.9251, close to centralized training, and the system used no formal privacy mechanism. Across all three groups the data are mostly dermoscopic and the task is lesion detection or lesion classification, whereas the present task has eight classes that mix tumors, inflammatory disease, a severe drug reaction and a pigment disorder.
+
+\subsection{Pretrained backbones and parameter efficient tuning}
+A vision transformer cuts an image into patches and processes them with self attention \citep{vit}, and supervised checkpoints trained on ImageNet 21k and fine tuned on ImageNet 1k are common frozen backbones, and \citet{steiner} studied the augmentation and regularization behind them. \citet{dinov3} scaled self supervised training of a large vision transformer to give features that work without tuning, and ConvNeXt V2 is a convolutional family trained with masked autoencoding \citep{convnextv2}.
+
+Domain pretraining does not guarantee better classification, and DermFM Zero is a dermatology vision language model trained on more than four million images and image text pairs \citep{dermfm}, and whether the features of the model beat those of a general model such as DINOv3 on a given skin task is an empirical question. Lesion segmentation offers a second source of information, because a U Net with a pretrained encoder is a standard lesion segmenter \citep{unet,resnet} and the ISIC 2018 Task 1 masks give public training data for the task \citep{isic}.
+
+\subsection{Preprocessing and dataset quality}
+Preprocessing choices need testing and not assuming, and hair removal with a morphological filter and inpainting \citep{dullrazor}, and color constancy by the shades of gray method \citep{shades}, are common first steps, Non Local Means is a standard denoiser \citep{nlm}, and contrast limited adaptive histogram equalization improves local contrast while limiting the noise boost of plain equalization, although the result depends on the clip limit and tile size \citep{clahe}.
+
+Duplicates and overlapping partitions inflate reported accuracy, and \citet{abhishek} audited DermaMNIST and Fitzpatrick17k and found images of the same lesion on both sides of the train and evaluation split, together with near duplicates and mislabeled samples, and they recommended partitioning at the patient level. \citet{ward} built SCIN, a consented crowdsourced set of more than 10,000 images with dermatologist differential labels and skin tone annotations, and heavy augmentation risks leakage when copies are not kept together.
+
+\subsection{Research gap analysis}
+Table~\ref{tab:gap} compares the closest studies with the present work, and the comparison shows that federated skin classification works, that differential privacy has a measurable cost on medical images, and that dataset leakage can inflate reported results. Four gaps remain open, because none of the studies we reviewed compares local noise with distributed noise through secure aggregation at matched budgets on skin images, none compares general and dermatology foundation features with and without a lesion crop next to private runs, explanations are rarely compared between private and nonprivate models although noise could change what a model relies on, and skin dataset splits are rarely described well enough to rule out leakage. The present study therefore runs two noise protocols at the same budgets with an explicit accountant, compares a general and a dermatology foundation model on the whole image and on a lesion crop chosen on validation data only, trains the private head on features projected with a PCA fitted on public images, and compares the explanations of the private and the nonprivate model, while earlier work has already combined federated learning, differential privacy and secure aggregation \citep{malekzadeh} and the results here are not a clinical validation.
+
+\begin{table*}[!t]
+\caption{Gap analysis of federated and private medical image studies. FL is federated learning and SA is secure aggregation.}
+\label{tab:gap}
+\centering
+\small
+\begin{tabular}{@{}p{2.6cm}p{3.0cm}p{0.8cm}p{3.2cm}p{3.1cm}p{2.8cm}@{}}
+\hline
+Study & Data and task & FL & Privacy mechanism & Heterogeneity or leakage handled & Backbone comparison\\
+\hline
+\citet{mcmahan17} & General deep networks & Yes & None & Non IID drift noted & None\\
+\citet{mcmahan18} & Language models, many users & Yes & User level DP & Many users & None\\
+\citet{malekzadeh} & Medical data & Yes & DP SGD and SA, record level & None stated & None\\
+\citet{digital} & Skin lesion diagnosis & Yes & Laplace mechanism & Asynchronous weighting & None\\
+\citet{fedswin} & HAM10000 and ISIC lesions & Yes & None & FedProx, token pruning & None\\
+\citet{fedcial} & Fitzpatrick17k lesions & Yes & None & Skin tone bias & None\\
+\citet{laso} & Clinical melanoma images & Yes & None stated & None stated & None stated\\
+\citet{mehta} & Image classification from features & No & DP FC, centralized & None stated & None\\
+\hline
+Present study & Eight class skin images, three clients & Yes & DP FC head at budgets 1 to 64, with SA, two noise protocols & Dirichlet clients, grouped sampling units & Frozen DINOv3 and DermFM Zero, whole image and crop\\
+\hline
+\end{tabular}
+\end{table*}
+
+The review therefore shows a clear order among the topics, since federated averaging supplies the training loop, differential privacy and secure aggregation supply the protection, skin studies supply the application and dataset audits supply the warning about leakage, and the next section describes how the present study combines them.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_pipeline.pdf}
+\caption{Complete experimental pipeline. Panel (a) takes the public image collections to 40,000 rows of eight classes. Panel (b) trains a U Net on public ISIC 2018 masks and produces a lesion crop with a full frame fallback. Panel (c) turns the whole image and the crop into frozen DINOv3 and DermFM Zero features. Panel (d) trains a nonprivate and a private head on three clients. Panel (e) covers test evaluation and explanations. Dashed boxes are baselines.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Materials and Methods}\label{sec:methods}
+The framework follows the federated averaging cycle with privacy added at the client, and three clients hold local partitions of a cleaned and balanced corpus of skin images, a U Net trained on public masks cuts a lesion crop from each lesion image, and two frozen foundation models turn the whole image and the crop into features. A classifier head is trained across the clients, as a nonprivate head with federated averaging and as a private linear head whose updates are noised and summed through secure aggregation, and the final models were scored once on held out test rows and then explained, and Fig.~\ref{fig:pipeline} shows the complete experiment.
+
+\subsection{Dataset and client distribution}
+The corpus came from two public image collections, and matching folders gave 29,464 images in ten classes, and melanocytic nevi were capped at 5,000 images, which left 26,497 originals, and the ten classes were basal cell carcinoma, benign keratosis (BKL), melanocytic nevi, melanoma, nail psoriasis, psoriasis and lichen planus, SJS TEN, seborrheic keratoses, vitiligo, and warts and molluscum. Nail psoriasis, SJS TEN and vitiligo came from one collection and the other seven classes from the second, and no deduplication, label conflict removal or sharpness filter was applied, therefore any duplicates inside the public collections remain.
+
+Each class was brought up to 5,000 rows with augmented copies, which gave 50,000 rows and removed class imbalance in the pooled data, and a Dirichlet draw with concentration 0.5 then assigned the rows of each class to three clients, client sizes were balanced to within 2 percent, and every client held at least 10 rows of every class, and because the concentration is low the class proportions differ strongly between clients, and the three clients are simulated partitions of one corpus and do not represent hospitals.
+
+Every row, original or augmented copy, received a stratified split of 70, 15 and 15 percent within the client and class of the row, and a logistic regression probe on frozen DINOv3 features gave a validation F1 for each class (Table~\ref{tab:probe}), and the two classes with the highest validation error, BKL at 0.818 and warts and molluscum at 0.825, were dropped under a fixed rule that protected melanoma and basal cell carcinoma and kept at least one class from each collection. The eight kept classes held 22,582 originals and 40,000 rows, split into 27,994 training, 6,003 validation and 6,003 test rows with 750 or 751 test rows in every class (Table~\ref{tab:classes}).
+
+For privacy, the training rows that came from one source image inside one client formed a single sampling unit, the eight class training set held 23,356 such units, and $\delta=10^{-5}$ therefore stays below the reciprocal of the number of units. A source image whose copies reached more than one client appears in more than one unit, and the stated guarantee therefore covers a unit and not the source image as a whole.
+
+\begin{table}[!t]
+\caption{Rows per class and split for the eight kept classes. Lesion classes receive a U Net crop and the other classes keep the full frame.}
+\label{tab:classes}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccrrr@{}}
+\hline
+Class & Collection & Lesion & Train & Val & Test\\
+\hline
+Basal cell carcinoma & B & Yes & 3,500 & 750 & 750\\
+Melanocytic nevi & B & Yes & 3,500 & 750 & 750\\
+Melanoma & B & Yes & 3,498 & 751 & 751\\
+Nail psoriasis & A & No & 3,498 & 751 & 751\\
+Psoriasis, lichen planus & B & No & 3,500 & 750 & 750\\
+SJS TEN & A & No & 3,498 & 751 & 751\\
+Seborrheic keratoses & B & Yes & 3,500 & 750 & 750\\
+Vitiligo & A & No & 3,500 & 750 & 750\\
+\hline
+Total & & & 27,994 & 6,003 & 6,003\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Preprocessing and augmentation}
+Every image was first resized to a long side of 384 pixels and cleaned at that size, and only then was the image reduced to 224 pixels for the model, because filtering an image that has already lost fine structure wastes detail. Hair was removed with a black hat filter and Telea inpainting, color was balanced with the shades of gray method at power 6, noise was reduced with Non Local Means, and CLAHE with a clip limit of 2.0 and an 8 by 8 tile grid was applied to the lightness channel. Padding to a square was added after CLAHE, and the black border therefore could not distort the histogram, and the cleaned 384 pixel images of the lesion classes also served as input to the segmenter.
+
+Offline augmentation ran before the client split and filled each class up to 5,000 rows, with at most five copies per original, and a copy applied random flips, a quarter turn rotation, a rotation of up to 15 degrees, a scale change of 10 percent and a gain and offset on brightness, all drawn from a seeded generator (Listing~\ref{lst:aug}), and the dataset is therefore regenerated byte for byte on a second run, and augmentation ran before the split because the Dirichlet draw needed every class in every client.
+
+Each row was then assigned independently, and copies of one original can therefore fall into different partitions, and a copy in the training rows may resemble an original held in validation or test closely, since a frozen encoder sees flips and small brightness shifts as nearly the same image. The validation and test scores may sit somewhat above the values that a source level split would give, and the source image identity was kept, and the privacy units and a grouped split in future work can therefore use the identity.
+
+\begin{lstlisting}[caption={Seeded augmentation of one original (excerpt).},label={lst:aug}]
+def sample_geom(rng):
+    return dict(fh=bool(rng.random() < .5), fv=bool(rng.random() < .5),
+                rot=int(rng.integers(0, 4)), ang=float(rng.uniform(-15, 15)),
+                sc=float(rng.uniform(.9, 1.1)), a=float(rng.uniform(.9, 1.1)),
+                b=float(rng.uniform(-25.5, 25.5)))
+
+def make_copy(img, g):
+    out = apply_geom(img, g).astype(np.float32) * g["a"] + g["b"]
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+def copy_seed(orig_id, k):
+    return int(hashlib.sha256(f"{seed}-{orig_id}-{k}".encode()).hexdigest()[:8], 16)
+\end{lstlisting}
+
+\subsection{Lesion segmentation and crop generation}
+An U Net with an ImageNet pretrained ResNet 34 encoder \citep{unet,resnet} was fine tuned on the 2,594 training images of ISIC 2018 Task 1 \citep{isic} after the same cleaning at 384 pixels, with the official 100 image set for validation and the official 1,000 image set for testing, and the encoder was chosen on validation Dice. No label of the study images was used, and the segmenter never saw the private data during training, and the probability map was averaged over the image and the mirrored image, the mask was the largest connected component of the map thresholded at 0.5 with holes filled, and the confidence of a mask was the soft Dice between the map and the binary version of the map.
+
+The gate threshold was 0.851, the smallest value at which at least 90 percent of the validation images above that value reached an IoU of 0.7, and masks that covered 0.2 percent of the image or less were rejected as well. An accepted mask gave a square box with a 10 percent margin, and the crop was resized to 224 pixels with padding, and rejected images, and every image of the four nonlesion classes, kept the full frame as their crop view, and an augmented copy received the crop of the original transformed with the geometry of the copy, and a copy and the crop therefore always match.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_seg.png}
+\caption{Six lesion images with their U Net masks and the resulting crops, taken from the saved run outputs.}
+\label{fig:seg}
+\end{figure}
+
+\subsection{Feature extraction and input representation}
+Every model used frozen encoders, and a frozen encoder gives the same features in every round, therefore the features were extracted once and cached, and DINOv3 large with patch size 16 \citep{dinov3} is a general self supervised vision transformer, and the feature was the class token joined with the mean of the patch tokens, which gives 2,048 values. DermFM Zero \citep{dermfm} is a dermatology foundation model with a ViT large vision encoder of patch size 16, and the image embedding has 768 values, and each encoder processed the 224 pixel whole image $x_w$ and the 224 pixel crop view $x_c$, giving four feature blocks with 2,048, 2,048, 768 and 768 values, and no encoder weight was trained (Fig.~\ref{fig:pipeline}c).
+
+Seven candidates were compared with a frozen linear probe on the validation rows, and the rule was fixed in advance, the highest validation macro F1 wins, and a larger combination wins only when the gain over the best smaller candidate exceeds one bootstrap standard error, and the winning input was concatenation $z=[f_{D,w},f_{D,c},f_{M,w},f_{M,c}]$ with 5,632 values, and no handcrafted feature stage was used.
+
+\subsection{Federated learning framework}
+Each client kept the local images and trained a head locally, and in every round the server sent the global parameters to the clients, each client train for one local epoch and returned the weights, and the server combined the weights with an unweighted mean as in (\ref{eq:fedavg}) and sent the new global model back. The global model of the round with the best validation macro F1 was kept, where $K=3$ is the number of clients and $w_k^{t+1}$ the weights of client $k$ after local training.
+\begin{equation}
+w^{t+1}=\frac{1}{K}\sum_{k=1}^{K}w_k^{t+1}
+\label{eq:fedavg}
+\end{equation}
+
+The nonprivate head H1 was chosen among three head types on the validation rows, each at four learning rates (0.0003, 0.001, 0.003 and 0.01), namely a LayerNorm and linear layer and one hidden layer MLPs of width 512 and 1,024. The best validation macro F1 values were 0.9708, 0.9826 and 0.9843, and H1 is therefore the MLP of width 1,024 at a rate of 0.001, which applies a LayerNorm to the 5,632 values, a linear layer to 1,024 units, GELU, dropout of 0.2 and a linear layer to eight logits. Each client used AdamW with weight decay 0.01 and a batch of 256, training ran for at most 60 rounds, and training stopped after 8 rounds without gain in validation macro F1.
+
+Class imbalance inside each client was handled with a logit adjusted loss \citep{menon}, and for a sample with label $y$, logits $f$ and the class prior $\pi$ of the client that holds the sample, (\ref{eq:la}) adds the log prior, scaled by $\tau=1$, to the logits during training.
+\begin{equation}
+\mathcal{L}=-\log\frac{\exp(f_y+\tau\log\pi_y)}{\sum_c\exp(f_c+\tau\log\pi_c)}
+\label{eq:la}
+\end{equation}
+
+\subsection{Differential privacy and secure aggregation}
+The private model is a linear softmax head $W$ with eight rows trained with DP FC \citep{mehta} on features projected by a PCA, and the PCA was fitted on the features of 3,694 public ISIC 2018 images and therefore costs no privacy. Each training row was centered, projected onto the first $k$ components, scaled to unit length, given a bias coordinate and divided by $\sqrt{2}$, and every row $x$ therefore has norm 1 and no clipping is needed, and a privacy unit averages the gradients of the rows in the unit, the covariance of a unit then has sensitivity $\Delta=1$, and the gradient has sensitivity $\Delta=\sqrt{2}$.
+
+Training made one noisy release of the feature covariance $\tilde G$ and then $T$ noisy full batch gradients $\tilde g_t$, and after each release the server took the step in (\ref{eq:step}), with learning rate $\eta$ and an eigenvalue floor on $\tilde G$ set as a multiple of the expected spectral norm of the noise. Each released statistic was the sum over clients of the local sum $s_k$ and a Gaussian term $n_k$, divided by the number of units $N$, as in (\ref{eq:noise}), where $z$ is the noise multiplier.
+\begin{equation}
+W_{t+1}=W_t-\eta\,\tilde g_t\tilde G^{-1}
+\label{eq:step}
+\end{equation}
+\begin{equation}
+\tilde s=\frac{1}{N}\sum_{k=1}^{K}(s_k+n_k),\quad n_k\sim\mathcal{N}\!\left(0,c^2z^2\Delta^2 I\right)
+\label{eq:noise}
+\end{equation}
+
+With local noise addition each client adds noise at the full scale ($c=1$) before secure aggregation, whereas with distributed noise addition each client contributes only a share ($c=1/\sqrt{2}$) of the noise that is combined through secure aggregation, and the sum therefore carries a noise variance of $1.5z^2\Delta^2$ and still $z^2\Delta^2$ when one client withholds the share of noise or colludes with the server (Fig.~\ref{fig:dpfc}), and the $T+1$ Gaussian releases were accounted with zero concentrated differential privacy \citep{bun}, and (\ref{eq:zcdp}) gives the multiplier $z$ that meets a target $\varepsilon$ at $\delta=10^{-5}$ (Listing~\ref{lst:dpfc}).
+\begin{equation}
+\rho=\frac{T+1}{2z^2},\qquad \varepsilon=\rho+2\sqrt{\rho\ln(1/\delta)}
+\label{eq:zcdp}
+\end{equation}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_dpfc.pdf}
+\caption{Differential privacy with secure aggregation. Panel (a) shows one private release, where each client adds a share of Gaussian noise to its local sum and secure aggregation reveals only the total. Panel (b) shows local noise addition with full scale noise at every client. Panel (c) shows distributed noise addition with a share at every client. The strip at the bottom states the privacy unit and the accounting.}
+\label{fig:dpfc}
+\end{figure*}
+
+Secure aggregation used quantization with a clipping range of 8 and $2^{22}$ levels, pairwise additive masks and arithmetic modulo $2^{32}$ \citep{bonawitz,bell}, and the masks of the clients cancel in the sum, and the sum of the masked vectors therefore equals the sum of the true vectors as in (\ref{eq:mask}), where $u_k$ is the quantized vector of client $k$ and $m_k$ the total mask of that client, and the server receives the aggregate and no single contribution.
+\begin{equation}
+\sum_k(u_k+m_k)\equiv\sum_k u_k\pmod{2^{32}}
+\label{eq:mask}
+\end{equation}
+The training code simulates that arithmetic, and a test confirmed that the result matches the plain sum within the quantization step, while the noise is continuous Gaussian and the sums are quantized, therefore the guarantee is approximate. Secure aggregation is not differential privacy, because secure aggregation adds no noise and gives no $(\varepsilon,\delta)$ guarantee, the guarantee comes from the noise, and distributed noise addition assumes that at least two of the three clients add their share honestly.
+
+\begin{lstlisting}[caption={Noisy release through secure aggregation and the preconditioned step (excerpt).},label={lst:dpfc}]
+def noisy(local, sens):
+    vecs = []
+    for k in range(K):
+        v = local[k].reshape(-1)
+        if z is not None:
+            v = v + torch.randn(v.shape, generator=gen) * share(z * sens)
+        vecs.append(v / Ng)
+    return secagg_sum(vecs, sa)
+
+G = noisy(Gk, 1.0).view(d1, d1)                    # covariance, released once
+ev, V = torch.linalg.eigh((G + G.T) / 2)
+G_inv = (V / ev.clamp(min=lam)) @ V.T
+for t in range(1, steps + 1):
+    g = noisy(gk, math.sqrt(2)).view(NC, d1)       # gradient, released T times
+    W_ = W_ - lr * g @ G_inv
+
+def z_for_eps_zcdp(eps, releases):
+    L = math.log(1 / delta)
+    rho = (math.sqrt(L + eps) - math.sqrt(L)) ** 2
+    return math.sqrt(releases / (2 * rho))
+\end{lstlisting}
+
+The method and the settings were chosen on validation data at $\varepsilon=8$ from 200 settings, namely DP FC or DP least squares, $k\in\{64,128,256,512,1024\}$, $T\in\{5,10,20\}$, $\eta\in\{0.5,1,2\}$ and four ridge multiples, and DP FC with $k=1{,}024$, $T=20$, $\eta=2$ and a ridge multiple of 0.3 won with a validation macro F1 of 0.9141, and the selection used private validation data and therefore lies outside the $\varepsilon$ guarantee. Distributed noise addition was then run over the grid $\varepsilon\in\{1,2,3,5,8,12,16,24,32,48,64\}$ together with the same model without noise, and the headline budget was the knee of validation macro F1 against $\log\varepsilon$, the point of maximum distance above the chord \citep{kneedle}, which gave $\varepsilon=3$ and a second budget of 2. At both budgets the two noise options were compared with the same steps, data and settings, the option with the higher mean validation macro F1 became the final private model, and the final model was trained with seeds 42, 43 and 44.
+
+\subsection{Baselines, metrics and statistical tests}
+Three nonprivate baselines ran on the same eight classes with one seed each, and baseline F is a frozen DINOv3 whole image feature with a linear head, baseline V is a frozen supervised ViT large pretrained on ImageNet 21k with a linear head, and baseline B is a frozen ConvNeXt V2 \citep{convnextv2} with a self attention head on the stage 3 tokens. Accuracy, balanced accuracy, macro F1 as in (\ref{eq:f1}), macro AUROC, the Brier score and the calibration error before and after temperature scaling \citep{guo} were computed with $C=8$ classes, and melanoma sensitivity at 90 percent specificity was computed against the other pigmented classes, melanocytic nevi and seborrheic keratoses.
+\begin{equation}
+\text{Macro F1}=\frac{1}{C}\sum_{c=1}^{C}\text{F1}_c
+\label{eq:f1}
+\end{equation}
+
+The test rows were read once, and the final models are reported as mean and standard deviation over three seeds, with and without test time augmentation over the eight symmetries of a square, and the temperature was fitted on validation logits. Differences were assessed on the test rows with a paired bootstrap of 2,000 resamples of the macro F1 difference and a McNemar test \citep{mcnemar}, with a Holm correction \citep{holm} within each family, and a difference counted as significant only when the adjusted bootstrap $p$ was below 0.05 and the McNemar test agreed in direction, and the number of originals that appear in the published ISIC pretraining list of DermFM Zero was counted by image identifier, and the count was 0 of 22,582.
+
+\subsection{Explainability protocol}
+The final nonprivate model (H1) and the final private model (DP FC, $\varepsilon=3$) of seed 42 were explained on 16 test originals, two per class, drawn once with a fixed seed (Fig.~\ref{fig:xai}). A wrapper turned each model into a function from the whole image to eight logits with the crop view held fixed, and the wrapper was checked against the cached predictions of each model before any map was computed, with full agreement. Five local methods were used, and Grad CAM \citep{gradcam} and Grad CAM++ \citep{gradcampp} read the patch tokens of the last transformer block of DINOv3 large on a 14 by 14 grid upsampled to 224 pixels, integrated gradients \citep{ig} used a black baseline and 128 steps with the completeness error reported, LRP 0 \citep{lrp} equals gradient times input for linear layers and ReLUs and is only an approximation for transformers, and the conservation of the logit is therefore reported, and attention rollout \citep{abnar} multiplied the head averaged attention plus identity over all blocks and read the class token row.
+
+Faithfulness followed the ROAD idea \citep{road}, where the most relevant (MoRF) or least relevant (LeRF) 10, 30, 50, 70 or 90 percent of pixels were replaced by a blurred copy and the probability of the predicted class was tracked. The ROAD gap in (\ref{eq:road}) is the area under the LeRF curve minus the area under the MoRF curve, and a faithful map gives a positive gap, and a randomisation test \citep{adebayo} reinitialised the last layer and measured the Spearman correlation of Grad CAM maps before and after. Localisation used the U Net mask on lesion class images, with the pointing game, which asks whether the maximum of the map lies inside the mask, and the share of map energy inside the mask, and agreement between the two models was the Spearman correlation of their maps per method. Global analyses gave the Shapley contribution of the whole image features and the crop features to the predicted class, the lesion focus ratio and the padding share of Grad CAM++ energy.
+\begin{equation}
+\text{ROAD gap}=\text{AUC}_{\text{LeRF}}-\text{AUC}_{\text{MoRF}}
+\label{eq:road}
+\end{equation}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{figs/fig_xai.pdf}
+\caption{Explanation pipeline. Panel (a) shows the explanation set and the two models. Panel (b) shows the five attribution methods that produce saliency maps for the predicted class. Panel (c) shows the checks applied to the maps.}
+\label{fig:xai}
+\end{figure*}
+
+\subsection{Implementation}
+Table~\ref{tab:impl} lists the environment and the main settings, and checkpoints were written atomically with checksums, and 51 automatic checks covered the data tables, the segmenter, the accountants, the secure aggregation arithmetic and the explanation wrappers, of which 47 passed, and the four checks that did not pass concerned the completeness of integrated gradients and the conservation of LRP 0 and are reported in Section~\ref{sec:results}.
+
+\begin{table}[!t]
+\caption{Environment and main settings.}
+\label{tab:impl}
+\centering
+\small
+\begin{tabular}{@{}p{2.55cm}p{5.5cm}@{}}
+\hline
+Item & Setting\\
+\hline
+Hardware & Tesla T4 with 15 GB, 51 GB RAM, 8 CPU cores\\
+Software & Python 3.13, PyTorch 2.14, timm 1.0.31, segmentation models 0.6.0, OpenCV 4.14\\
+Clients and split & 3 clients, Dirichlet $\alpha=0.5$, 70, 15 and 15 percent\\
+Input & 224$\times$224$\times$3 whole image and crop, 5,632 frozen features\\
+Nonprivate head & LayerNorm, MLP 1,024, GELU, dropout 0.2, AdamW, learning rate 0.001, batch 256\\
+Private head & DP FC, PCA $k=1{,}024$, $T=20$, $\eta=2$, ridge multiple 0.3\\
+Privacy & $\delta=10^{-5}$, $\varepsilon\in[1,64]$, headline $\varepsilon=3$\\
+Secure aggregation & clip 8, $2^{22}$ levels, modulus $2^{32}$, three clients\\
+Seeds & 42, 43 and 44\\
+\hline
+\end{tabular}
+\end{table}
+
+The methods therefore combine a documented cleaning and segmentation protocol, two frozen encoders, a nonprivate federated head and a private head with explicit accounting, and the settings in Table~\ref{tab:impl} are enough to repeat every run that is reported below.
+
+\section{Results}\label{sec:results}
+\subsection{Segmentation and lesion crops}
+The U Net reached a Dice of 0.891 and an IoU of 0.819 on the 1,000 image ISIC 2018 test set, and the validation Dice was 0.900, and such numbers come from the public set and not from the study images. The confidence gate of 0.851 accepted a mask for 83.6 percent of the 13,276 lesion class originals, and the remaining images kept the full frame (Fig.~\ref{fig:seg}), and the crops tighten the view on the lesion for most accepted images, and a few wide masks, such as the fifth example in Fig.~\ref{fig:seg}, leave the crop close to the full frame.
+
+\subsection{Class selection and feature choice}
+The linear probe separated melanoma, nail psoriasis, vitiligo and SJS TEN well, with validation F1 values from 0.958 to 0.987, whereas BKL and warts and molluscum had the lowest values and were dropped (Table~\ref{tab:probe}), and psoriasis and lichen planus and seborrheic keratoses came next at 0.837 and 0.853, and both stayed in the study because only two classes could be removed.
+
+\begin{table}[!t]
+\caption{Class selection probe. A logistic regression on frozen DINOv3 features gave the validation F1 of each of the ten classes.}
+\label{tab:probe}
+\centering
+\small
+\begin{tabular}{@{}llcc@{}}
+\hline
+Class & Collection & Validation F1 & Kept\\
+\hline
+Benign keratosis (BKL) & B & 0.8180 & No\\
+Warts and molluscum & B & 0.8249 & No\\
+Psoriasis and lichen planus & B & 0.8367 & Yes\\
+Seborrheic keratoses & B & 0.8531 & Yes\\
+Basal cell carcinoma & B & 0.8729 & Yes\\
+Melanocytic nevi & B & 0.9427 & Yes\\
+SJS TEN & A & 0.9584 & Yes\\
+Vitiligo & A & 0.9661 & Yes\\
+Nail psoriasis & A & 0.9796 & Yes\\
+Melanoma & B & 0.9866 & Yes\\
+\hline
+\end{tabular}
+\end{table}
+
+Both encoders on both views gave the highest validation macro F1 of 0.9711, against 0.9647 for DINOv3 large on both views, and the gain of 0.0064 exceeds one bootstrap standard error of 0.0021, therefore the larger input won under the stated rule (Fig.~\ref{fig:backbone}a). DermFM Zero alone reached 0.9355 on both views, below every DINOv3 candidate, and the crop alone was weaker than the whole image for both encoders, however adding the crop to the whole image changed DINOv3 by only 0.0012 and DermFM Zero by 0.0018, which is within one standard error in each case. For the head, the MLP of width 1,024 at a learning rate of 0.001 reached a validation macro F1 of 0.9843, against 0.9826 for width 512 and 0.9708 for the linear layer (Fig.~\ref{fig:backbone}b).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_backbone.pdf}
+\caption{Validation results used for model selection. Panel (a) shows the macro F1 of a frozen linear probe for the seven encoder and view candidates, with bootstrap standard errors. Panel (b) shows the validation macro F1 of the three nonprivate head types at four learning rates.}
+\label{fig:backbone}
+\end{figure*}
+
+\subsection{Nonprivate and private performance}
+The nonprivate head H1 reached a test macro F1 of $0.9831\pm0.0010$ over three seeds and $0.9869\pm0.0010$ with test time augmentation, and the private head at $\varepsilon=3$ reached $0.9048\pm0.0024$ and $0.9065\pm0.0016$ (Table~\ref{tab:main}). The macro AUROC was 0.9997 for the nonprivate head and 0.9906 for the private head, and melanoma sensitivity at 90 percent specificity was 1.0000 and 0.9991, a measure that sits close to the ceiling for both models and therefore separates them very little.
+
+\begin{table*}[!t]
+\caption{Test results of the final models, mean $\pm$ standard deviation over seeds 42, 43 and 44. TTA is test time augmentation, ECE is the expected calibration error, and ECE after $T$ uses a temperature fitted on validation logits.}
+\label{tab:main}
+\centering
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llcccccccc@{}}
+\hline
+Model & TTA & Accuracy & Balanced acc. & Macro F1 & AUROC & Brier & ECE & ECE after $T$ & Melanoma sens.\\
+\hline
+Nonprivate H1 & No & $0.9831\pm0.0010$ & $0.9831\pm0.0010$ & $0.9831\pm0.0010$ & $0.9997\pm0.0000$ & $0.0272\pm0.0014$ & $0.0109\pm0.0015$ & $0.0030\pm0.0001$ & $1.0000\pm0.0000$\\
+Nonprivate H1 & Yes & $0.9869\pm0.0010$ & $0.9869\pm0.0010$ & $0.9869\pm0.0010$ & $0.9999\pm0.0000$ & $0.0213\pm0.0013$ & $0.0067\pm0.0010$ & not fitted & $1.0000\pm0.0000$\\
+Private DP FC, $\varepsilon=3$ & No & $0.9052\pm0.0024$ & $0.9051\pm0.0024$ & $0.9048\pm0.0024$ & $0.9906\pm0.0003$ & $0.1749\pm0.0028$ & $0.1298\pm0.0021$ & $0.0172\pm0.0009$ & $0.9991\pm0.0006$\\
+Private DP FC, $\varepsilon=3$ & Yes & $0.9070\pm0.0016$ & $0.9070\pm0.0016$ & $0.9065\pm0.0016$ & $0.9908\pm0.0003$ & $0.1818\pm0.0035$ & $0.1499\pm0.0030$ & not fitted & $0.9956\pm0.0025$\\
+\hline
+\end{tabular}}
+\end{table*}
+
+The per class results show where the noise costs most (Fig.~\ref{fig:perclass}), and the nonprivate head kept every class above an F1 of 0.96, with melanoma highest at 0.9947, whereas the private head lost between 0.025 and 0.144 per class, and psoriasis and lichen planus at 0.8180, seborrheic keratoses at 0.8398 and SJS TEN at 0.8741 fell furthest. The confusion matrices point the same way, because the private head sent 9 percent of psoriasis and lichen planus rows to seborrheic keratoses and 14 percent of seborrheic keratoses rows back to psoriasis and lichen planus, and the two classes were also the weakest in the class selection probe (Fig.~\ref{fig:cm}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_perclass.pdf}
+\caption{Test F1 per class for the final nonprivate head and the private head at $\varepsilon=3$. BCC is basal cell carcinoma, LP is lichen planus and SK is seborrheic keratoses.}
+\label{fig:perclass}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_cm.pdf}
+\caption{Row normalised test confusion matrices of the nonprivate head (a) and the private head at $\varepsilon=3$ (b), seed 42.}
+\label{fig:cm}
+\end{figure*}
+
+Calibration differs a great deal between the two models, and the nonprivate head had an ECE of $0.0109\pm0.0015$ that fell to $0.0030\pm0.0001$ after temperature scaling with a fitted temperature of $2.43\pm0.74$, whereas the private head had an ECE of $0.1298\pm0.0021$ and a fitted temperature of $0.568\pm0.006$, which means that the noisy solution is underconfident and that a single temperature brings the ECE down to $0.0172\pm0.0009$.
+
+\subsection{Privacy and utility across budgets}
+Validation macro F1 of the private head rose from 0.8493 at $\varepsilon=1$ to 0.9425 at $\varepsilon=64$, and the same model without noise reached 0.9598 (Table~\ref{tab:privacy} and Fig.~\ref{fig:privacy}), and the curve bends at $\varepsilon=3$, which the knee rule selected, and from $\varepsilon=3$ to $\varepsilon=8$ the validation macro F1 gained 0.0198, whereas the next eightfold increase in budget, from 8 to 64, added 0.0284, and on the test rows the seed 42 model reached 0.8910 at $\varepsilon=2$ and 0.9077 at $\varepsilon=3$, and the noise multiplier fell from 22.46 at $\varepsilon=1$ to 0.61 at $\varepsilon=64$.
+
+\begin{table}[!t]
+\caption{Privacy utility grid for DP FC with distributed noise. The multiplier $z$ is the Gaussian noise multiplier that meets the budget for 21 releases at $\delta=10^{-5}$.}
+\label{tab:privacy}
+\centering
+\small
+\begin{tabular}{@{}rrcc@{}}
+\hline
+$\varepsilon$ & $z$ & Validation F1 & No noise\\
+\hline
+1 & 22.457 & 0.8493 & 0.9598\\
+2 & 11.453 & 0.8817 & 0.9598\\
+3 & 7.780 & 0.8943 & 0.9598\\
+5 & 4.833 & 0.9039 & 0.9598\\
+8 & 3.164 & 0.9141 & 0.9598\\
+12 & 2.226 & 0.9200 & 0.9598\\
+16 & 1.750 & 0.9250 & 0.9598\\
+24 & 1.263 & 0.9307 & 0.9598\\
+32 & 1.012 & 0.9368 & 0.9598\\
+48 & 0.750 & 0.9400 & 0.9598\\
+64 & 0.612 & 0.9425 & 0.9598\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_privacy.pdf}
+\caption{Validation macro F1 against the privacy budget for distributed noise, with the validation value of the model without noise, and test macro F1 at the two budgets that were compared across noise protocols. The dashed line marks the knee at $\varepsilon=3$.}
+\label{fig:privacy}
+\end{figure}
+
+\subsection{Local and distributed noise, and the cost of privacy}
+Distributed noise beat local noise at both budgets with the same steps, data and settings (Table~\ref{tab:ablation}), and at $\varepsilon=3$ the test macro F1 was 0.9077 against 0.8927, a difference of 0.0151 with a 95 percent bootstrap interval of 0.0118 to 0.0187, and at $\varepsilon=2$ the values were 0.8910 and 0.8756, a difference of 0.0153 with an interval of 0.0117 to 0.0188 (Fig.~\ref{fig:forest}). The adjusted bootstrap $p$ was below 0.001 and the McNemar test agreed in direction for both comparisons, and the cost of privacy measured against the same pipeline without noise was 0.0500 (0.0428 to 0.0572) at $\varepsilon=3$ and 0.0667 (0.0589 to 0.0744) at $\varepsilon=2$.
+
+\begin{table}[!t]
+\caption{Test results of single runs (seed 42) for the noise protocol comparison and the cost of privacy. Mel. sens. is melanoma sensitivity at 90 percent specificity.}
+\label{tab:ablation}
+\centering
+\small
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llccccc@{}}
+\hline
+$\varepsilon$ & Setting & Val F1 & Test F1 & Bal. acc. & AUROC & Mel. sens.\\
+\hline
+2 & Distributed noise & 0.8817 & 0.8910 & 0.8914 & 0.9889 & 0.9987\\
+2 & Local noise & 0.8656 & 0.8756 & 0.8760 & 0.9866 & 0.9947\\
+3 & Distributed noise & 0.8943 & 0.9077 & 0.9080 & 0.9909 & 0.9987\\
+3 & Local noise & 0.8831 & 0.8927 & 0.8930 & 0.9892 & 0.9987\\
+None & No noise & 0.9598 & 0.9576 & 0.9578 & 0.9983 & 1.0000\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_forest.pdf}
+\caption{Paired differences in test macro F1 with 95 percent bootstrap intervals. The comparisons cover distributed against local noise, no noise against two budgets, and the final nonprivate model against the three baselines.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Baselines}
+The final nonprivate model reached a test macro F1 of 0.9820 in the seed 42 run, against 0.9579 for baseline F, 0.9567 for baseline V and 0.9403 for baseline B, and all three differences were significant after the Holm correction (Table~\ref{tab:base}), and the baselines used one seed and a different head or view, and the differences therefore combine the effect of the features, the crop view and the head.
+
+\begin{table}[!t]
+\caption{Nonprivate baselines against the final nonprivate model on the test rows. The interval is a 95 percent paired bootstrap interval of the difference.}
+\label{tab:base}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.1cm}ccc@{}}
+\hline
+Baseline & Test F1 & Difference & Interval\\
+\hline
+F, DINOv3 whole image, linear & 0.9579 & 0.0241 & 0.0192 to 0.0293\\
+V, supervised ViT L, linear & 0.9567 & 0.0253 & 0.0198 to 0.0307\\
+B, ConvNeXt V2, attention head & 0.9403 & 0.0417 & 0.0358 to 0.0477\\
+Final H1 (seed 42) & 0.9820 & \multicolumn{2}{c}{reference}\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Explanations of the private and nonprivate models}
+The wrapper reproduced the cached predictions of both models with full agreement, and the explanation set held 16 test originals, two per class, and Fig.~\ref{fig:panels} shows the Grad CAM++ and integrated gradients maps for one image per class.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig_panels.png}
+\caption{Grad CAM++ (left block) and integrated gradients (right block) for one test original per class. Each block shows the image, the U Net mask where one exists, the nonprivate map and the private map at $\varepsilon=3$.}
+\label{fig:panels}
+\end{figure*}
+
+Faithfulness was weak for the Grad CAM family (Table~\ref{tab:road} and Fig.~\ref{fig:xaimetrics}a), and in the nonprivate model integrated gradients and LRP 0 gave positive ROAD gaps of 0.0276 and 0.0401, whereas Grad CAM, Grad CAM++ and attention rollout gave small negative gaps between $-0.0064$ and $-0.0010$, and in the private model the gaps were 0.0610 and 0.0409 for the same two methods and between $-0.0317$ and $-0.0279$ for the other three. The mean probability of the predicted class on unmasked images was 0.9998 for the nonprivate model and 0.8622 for the private model, which gives the private curves a lower starting point. The completeness error of integrated gradients had a median of 0.183 for the nonprivate model and 0.116 for the private model, and the LRP 0 conservation ratio was $-0.03$ and $-0.01$, and both quantities are therefore best read as approximate.
+
+\begin{table}[!t]
+\caption{ROAD faithfulness of five methods. The gap is the LeRF area minus the MoRF area, so a faithful map gives a positive value.}
+\label{tab:road}
+\centering
+\small
+\begin{tabular}{@{}llccc@{}}
+\hline
+Model & Method & MoRF & LeRF & Gap\\
+\hline
+\multirow{5}{*}{Nonprivate} & Grad CAM & 0.9993 & 0.9957 & $-0.0036$\\
+ & Grad CAM++ & 0.9993 & 0.9929 & $-0.0064$\\
+ & IG & 0.9706 & 0.9981 & 0.0276\\
+ & LRP 0 & 0.9590 & 0.9990 & 0.0401\\
+ & Attention rollout & 0.9961 & 0.9951 & $-0.0010$\\
+\hline
+\multirow{5}{*}{Private, $\varepsilon=3$} & Grad CAM & 0.7900 & 0.7621 & $-0.0279$\\
+ & Grad CAM++ & 0.7930 & 0.7633 & $-0.0297$\\
+ & IG & 0.7535 & 0.8145 & 0.0610\\
+ & LRP 0 & 0.7647 & 0.8056 & 0.0409\\
+ & Attention rollout & 0.8058 & 0.7742 & $-0.0317$\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_xai_metrics.pdf}
+\caption{Explanation checks for five methods. Panel (a) shows the ROAD gap, panel (b) the pointing game score on lesion class images with a mask, and panel (c) the mean Spearman correlation between the maps of the two models.}
+\label{fig:xaimetrics}
+\end{figure*}
+
+The randomisation test gave a Spearman correlation of 0.483 between the Grad CAM maps of the nonprivate model before and after the last layer was reinitialised, and $-0.195$ for the private model, which means that part of the nonprivate map comes from the backbone and not from the head, while the private maps changed fully. Localisation was low for both models (Table~\ref{tab:loc}), and the pointing game score was between 0 and 0.167 for four of five methods in each model and 0.5 for attention rollout, and the share of map energy inside the lesion mask lay between 0.124 and 0.253 against a mean mask area of 0.198, and most maps therefore do not concentrate on the lesion.
+
+\begin{table}[!t]
+\caption{Localisation on lesion class images with a U Net mask. The mean mask area is 0.198 of the image.}
+\label{tab:loc}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\hline
+ & \multicolumn{2}{c}{Pointing game} & \multicolumn{2}{c}{Energy in mask}\\
+Method & Nonprivate & Private & Nonprivate & Private\\
+\hline
+Grad CAM & 0.167 & 0.000 & 0.124 & 0.174\\
+Grad CAM++ & 0.167 & 0.167 & 0.133 & 0.186\\
+IG & 0.167 & 0.000 & 0.180 & 0.194\\
+LRP 0 & 0.000 & 0.167 & 0.154 & 0.169\\
+Attention rollout & 0.500 & 0.500 & 0.253 & 0.253\\
+\hline
+\end{tabular}
+\end{table}
+
+The agreement between the two models was highest for integrated gradients (0.743) and LRP 0 (0.677), lower for Grad CAM (0.363) and Grad CAM++ (0.293), and exactly 1.000 for attention rollout, and the last value follows from the fact that rollout reads the backbone attention and does not use the head, and both models therefore share the same map (Fig.~\ref{fig:xaimetrics}c). For the padding share, Grad CAM++ placed 88.5 and 88.2 percent of the energy on padding for melanocytic nevi in the nonprivate and private models, and 98.7 and 94.8 percent for seborrheic keratoses, whereas basal cell carcinoma and melanoma had no energy on padding (Fig.~\ref{fig:padding}a). The private model placed more padding energy than the nonprivate model on psoriasis and lichen planus (0.829 against 0.309) and SJS TEN (0.126 against 0.000), and the lesion focus ratio exceeded 1 only for basal cell carcinoma, at 1.50 and 1.72, and was 0.23 and 0.67 for melanoma and close to 0 for nevi in both models (Fig.~\ref{fig:padding}b).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_padding.pdf}
+\caption{Panel (a) shows the share of Grad CAM++ energy that falls on the padding of the image, per class and model. Panel (b) shows the lesion focus ratio, the share of energy inside the mask divided by the mask area, for the four lesion classes. A value above 1 means that the map concentrates on the lesion.}
+\label{fig:padding}
+\end{figure*}
+
+The whole image against crop contribution was computed for basal cell carcinoma, the only class covered by the test originals that entered the sample, and in the nonprivate model the whole image features contributed 7.76 logit units and the crop features 1.87, a crop share of 0.256, and in the private model the values were 3.84 and 2.04 with a crop share of 0.348, and the crop therefore carries a larger part of the evidence once noise is present.
+
+The results therefore shows a nonprivate model near ceiling on the split, a private model about 0.05 macro F1 lower at $\varepsilon=3$ with the loss concentrated in two classes, a consistent advantage of distributed over local noise, and explanations that agree between the two models for integrated gradients and LRP 0 and much less for the Grad CAM family, with padding carrying part of the attribution for two classes.
+
+\section{Discussion}\label{sec:disc}
+The study set out to measure what a private head costs on frozen foundation features at a fixed budget, and the answer on the split is about 0.05 macro F1 at $\varepsilon=3$, with a 95 percent interval of 0.0428 to 0.0572, while the nonprivate model sits close to ceiling. \citet{mohammadi} found that budgets near $\varepsilon=10$ often kept imaging performance acceptable, and the validation curve here has a similar shape, because the gain per unit of budget falls after $\varepsilon=3$ and a gap of 0.017 to the model without noise remains at $\varepsilon=64$. The loss is not spread evenly, and psoriasis and lichen planus, seborrheic keratoses and SJS TEN carry most of the loss, which fits the weaker class selection probe values of the first two and suggests that noise hurts most where class features overlap.
+
+Distributed noise gave 0.015 more macro F1 than local noise at both budgets, and the result is expected from the accounting, because the summed noise variance falls from $3z^2\Delta^2$ to $1.5z^2\Delta^2$ at the same multiplier, and the price is the assumption that at least two of the three clients add their share honestly. \citet{malekzadeh} joined federated learning, DP SGD and secure aggregation at record level, and the present study adds a matched comparison of two noise placements for linear heads on foundation features, such as the ones used in \citet{mehta}.
+
+The feature comparison supports the view that domain pretraining does not guarantee better features, and DermFM Zero alone trailed every DINOv3 candidate on the validation probe, however the two encoders together gained 0.0064 over the best single encoder, which suggests that the features are partly complementary. The crop view added little to the whole image in the probe, and nevertheless the private model drew a larger share of the basal cell carcinoma evidence from the crop than the nonprivate model did, a pattern that deserves a test on more classes.
+
+The explanation checks give a mixed picture, and integrated gradients and LRP 0 were faithful in the ROAD sense and agreed well between the two models, whereas the Grad CAM family and attention rollout were not faithful and agreed less. Two classes, melanocytic nevi and seborrheic keratoses, had a large share of Grad CAM++ energy on padding in both models, and a plausible reading is that the shape of the padded image carries class information, such as the aspect ratio of the source collection, and that the models use that information. Cropping to the content before encoding, or randomising the padding, would test that reading directly, and the private model changed more after last layer reinitialisation and gave lower localisation on several methods, however the set of images is small and the differences are descriptive.
+
+Several limits should be kept in mind when the numbers are read, and augmented copies were assigned to partitions on their own, and some validation and test rows therefore have near duplicates among the training rows, and the scores may therefore sit somewhat above the values that a source level split would give. The size of the shift was not measured, and the comparisons between noise protocols, budgets and baselines use the same rows and are affected in the same direction, which makes the relative differences less sensitive to the shift then the absolute scores, although that was not tested, and a rerun with a grouped split is the first item of future work.
+
+Class selection, the search over 200 private settings and the knee were chosen on validation data, which is common practice and lies outside the $\varepsilon$ guarantee, and the privacy unit covers the training rows of one source image inside one client, copies held by other clients form separate units, and the protection of the source image is therefore weaker than the stated $\varepsilon$. Secure aggregation was simulated and the arithmetic was tested against the plain sum, and a run with a real secure aggregation library is pending, and the PCA and the segmenter use public ISIC data, and the pretraining sets of DINOv3 large may overlap with the study images, and only the DermFM Zero list was checked, with no overlap found by image identifier.
+
+The explanation set held 16 images, and only the lesion class images with an accepted mask entered the localisation scores, and the numbers in the localisation and contribution tables are therefore descriptive. The three clients are simulated partitions of one corpus and not hospitals, and the results are not a clinical validation, and direct comparison with the federated melanoma system in \citet{laso} is not possible, because the task, the images and the privacy setting differ.
+
+\section{Pending Experiments}\label{sec:pending}
+Several experiments are implemented in the code and were not executed in the reported run, because the run time budget skipped them, and they are listed in Table~\ref{tab:pending}, and the scope of the reported results is therefore clear, while no result of such experiments is used anywhere in the paper.
+
+\begin{table}[!t]
+\caption{Experiments that are implemented and pending.}
+\label{tab:pending}
+\centering
+\small
+\begin{tabular}{@{}p{2.7cm}p{5.4cm}@{}}
+\hline
+Experiment & Purpose\\
+\hline
+LoRA tuned DINOv3 \citep{lora} & Tests whether adapting the backbone beats frozen features on the same eight classes\\
+Compact transformer from scratch & Gives a reference without pretraining\\
+Ablation A1, crop view & Isolates the effect of the lesion crop on the private pipeline\\
+Ablation A2, dermatology encoder & Isolates the effect of DermFM Zero on the private pipeline\\
+Ablation A4, DP Adam head & Compares the DP FC head with a DP Adam head at $\varepsilon=3$\\
+LIME \citep{lime} and SHAP \citep{shap} & Adds two perturbation based explanation methods for both models\\
+Secure aggregation library check & Replaces the simulated arithmetic with a library run\\
+Source level split & Repeats the main runs with copies kept together with their source image\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Conclusion}\label{sec:concl}
+A three client federated pipeline with frozen DINOv3 large and DermFM Zero features, a U Net lesion crop and a DP FC head under secure aggregation reached a test macro F1 of 0.9048 at $\varepsilon=3$, against 0.9831 for the nonprivate head, and distributed noise beat local noise by 0.0151 at the same budget. The cost of privacy was 0.0500 at $\varepsilon=3$, the loss fell mostly on three classes, and the explanations of the two models agreed for integrated gradients and LRP 0 and much less for the Grad CAM family, with padding carrying part of the attribution for nevi and seborrheic keratoses, and future work will repeat the main runs on a source level split, run the pending experiments, and test whether cropping to the image content removes the padding effect.
+
+\section*{Author Contributions}
+The author designed the study, wrote the code, ran the experiments, analysed the results and wrote the paper, and no other person contributed to the work that is reported here.
+
+\section*{Funding}
+The study received no external funding, and no funder had a role in the design, the analysis or the writing of the paper, and the computing resources were provided by the author without any outside grant.
+
+\section*{Data Availability}
+The image collections and the ISIC 2018 Task 1 data are public, and the split manifest, run records and logs are available from the author on request, and the code that produced the reported tables and figures can be shared on the same terms.
+
+\section*{Declaration of Competing Interest}
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in the paper, and no part of the study was supported by a company that sells the methods or products that are discussed.
+
+
+\section*{English Summary}
+
+\textbf{Federated Learning for Eight Class Skin Disease Classification with Differential Privacy and Secure Aggregation.}\\
+
+\noindent \textbf{Abstract}\\
+
+Skin photographs carry faces and scars, and sharing them between institutions is slow, therefore federated learning with a privacy guarantee offers a route to dermatology models that clinics can train together. We trained a three client federated classifier on 40,000 images of eight conditions, using frozen DINOv3 and DermFM Zero features from the whole image and from a U Net lesion crop, and the feature set was chosen on validation rows only. A nonprivate head reached a test macro F1 of 0.9831, and a private linear head trained with a noisy feature covariance and secure aggregation reached 0.9048 at $\varepsilon=3$ and $\delta=10^{-5}$. Distributed noise gave 0.0151 more macro F1 than local noise at the same budget, and paired bootstrap and McNemar tests with a Holm correction supported that difference and the 0.0500 gap to a model without noise. Explanations of the two models were compared with faithfulness, randomisation and localisation checks, and the maps of both models placed much of their energy on image padding for two classes. We therefore document the split, preprocessing and privacy accounting in full, and nevertheless the study gives a first view of how privacy noise changes what a model relies on in practice.\\
+
+\noindent \emph{Keywords:}\\
+
+federated learning, differential privacy, secure aggregation, skin disease classification, foundation models, explainability.
+
+
+%% REFERENCES.
+\bibliographystyle{elsarticle-harv}
+
+\begin{thebibliography}{47}
+
+\bibitem[{Abadi et al.(2016)}]{abadi}
+M. Abadi \emph{et al.}, ``Deep learning with differential privacy,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2016, pp. 308--318.
+
+\bibitem[{Abhishek et al.(2024)}]{abhishek}
+K. Abhishek \emph{et al.}, ``Investigating the quality of DermaMNIST and Fitzpatrick17k dermatological image datasets,'' arXiv:2401.14497, 2024.
+
+\bibitem[{Abnar and Zuidema(2020)}]{abnar}
+S. Abnar and W. Zuidema, ``Quantifying attention flow in transformers,'' in \emph{Proc. Annu. Meeting Assoc. Comput. Linguist. (ACL)}, 2020, pp. 4190--4197.
+
+\bibitem[{Adebayo et al.(2018)}]{adebayo}
+J. Adebayo \emph{et al.}, ``Sanity checks for saliency maps,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2018, pp. 9505--9515.
+
+\bibitem[{Anonymous(2023)}]{digital}
+``Federated machine learning for skin lesion diagnosis: An asynchronous and weighted approach,'' \emph{Digital}, vol. 3, no. 2, 2023, PMCID: PMC10252842.
+
+\bibitem[{Bach et al.(2015)}]{lrp}
+S. Bach \emph{et al.}, ``On pixel-wise explanations for non-linear classifier decisions by layer-wise relevance propagation,'' \emph{PLOS ONE}, vol. 10, no. 7, p. e0130140, 2015.
+
+\bibitem[{Bell et al.(2020)}]{bell}
+J. H. Bell, K. A. Bonawitz, A. Gasc\'on, T. Lepoint, and M. Raykova, ``Secure single-server aggregation with (poly)logarithmic overhead,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2020, pp. 1253--1269.
+
+\bibitem[{Bonawitz et al.(2017)}]{bonawitz}
+K. Bonawitz \emph{et al.}, ``Practical secure aggregation for privacy-preserving machine learning,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2017, pp. 1175--1191.
+
+\bibitem[{Buades et al.(2005)}]{nlm}
+A. Buades, B. Coll, and J.-M. Morel, ``A non-local algorithm for image denoising,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2005, pp. 60--65.
+
+\bibitem[{Bun and Steinke(2016)}]{bun}
+M. Bun and T. Steinke, ``Concentrated differential privacy: Simplifications, extensions, and lower bounds,'' in \emph{Proc. Theory Cryptogr. Conf. (TCC)}, 2016, pp. 635--658.
+
+\bibitem[{Chattopadhay et al.(2018)}]{gradcampp}
+A. Chattopadhay, A. Sarkar, P. Howlader, and V. N. Balasubramanian, ``Grad-CAM++: Generalized gradient-based visual explanations for deep convolutional networks,'' in \emph{Proc. IEEE Winter Conf. Appl. Comput. Vis. (WACV)}, 2018, pp. 839--847.
+
+\bibitem[{Codella et al.(2019)}]{isic}
+N. Codella \emph{et al.}, ``Skin lesion analysis toward melanoma detection 2018: A challenge hosted by the International Skin Imaging Collaboration (ISIC),'' arXiv:1902.03368, 2019.
+
+\bibitem[{Dosovitskiy et al.(2021)}]{vit}
+A. Dosovitskiy \emph{et al.}, ``An image is worth 16x16 words: Transformers for image recognition at scale,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2021.
+
+\bibitem[{Dwork and Roth(2014)}]{dwork}
+C. Dwork and A. Roth, ``The algorithmic foundations of differential privacy,'' \emph{Found. Trends Theor. Comput. Sci.}, vol. 9, no. 3--4, pp. 211--407, 2014.
+
+\bibitem[{FedSwin LHTP(2026)}]{fedswin}
+``FedSwin-LHTP: Structure-aware hessian-inspired token pruning for efficient federated skin lesion classification,'' \emph{Diagnostics}, vol. 16, 2026, doi: 10.3390/diagnostics16162637.
+
+\bibitem[{Finlayson and Trezzi(2004)}]{shades}
+G. D. Finlayson and E. Trezzi, ``Shades of gray and colour constancy,'' in \emph{Proc. 12th Color Imaging Conf.}, 2004, pp. 37--41.
+
+\bibitem[{Guo et al.(2017)}]{guo}
+C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, 2017, pp. 1321--1330.
+
+\bibitem[{He et al.(2016)}]{resnet}
+K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp. 770--778.
+
+\bibitem[{Heroza et al.(2025)}]{fedcial}
+R. I. Heroza, J. Q. Gan, and H. Raza, ``FedCIAL: Federated color-invariant adversarial learning for enhancing fairness and performance in skin lesion classification,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. Workshops (CVPRW)}, 2025, pp. 1821--1828.
+
+\bibitem[{Holm(1979)}]{holm}
+S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979.
+
+\bibitem[{Hu et al.(2022)}]{lora}
+E. J. Hu \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2022.
+
+\bibitem[{Laso Mangas et al.(2026)}]{laso}
+S. Laso Mangas, J. L. Herrera Gonzalez, and D. Flores-Martin, ``Medical support platform for melanoma analysis and detection based on federated learning,'' \emph{Sci. Rep.}, 2026, doi: 10.1038/s41598-025-32453-5.
+
+\bibitem[{Lee et al.(1997)}]{dullrazor}
+T. Lee, V. Ng, R. Gallagher, A. Coldman, and D. McLean, ``DullRazor: A software approach to hair removal from images,'' \emph{Comput. Biol. Med.}, vol. 27, no. 6, pp. 533--543, 1997.
+
+\bibitem[{Li et al.(2020)}]{fedprox}
+T. Li \emph{et al.}, ``Federated optimization in heterogeneous networks,'' in \emph{Proc. Mach. Learn. Syst. (MLSys)}, 2020.
+
+\bibitem[{Lundberg and Lee(2017)}]{shap}
+S. M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2017, pp. 4765--4774.
+
+\bibitem[{Malekzadeh et al.(2021)}]{malekzadeh}
+M. Malekzadeh \emph{et al.}, ``Dopamine: Differentially private federated learning on medical data,'' in \emph{Proc. AAAI Workshop Privacy-Preserving Artif. Intell.}, 2021, arXiv:2101.11693.
+
+\bibitem[{McMahan et al.(2017)}]{mcmahan17}
+H. B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y Arcas, ``Communication-efficient learning of deep networks from decentralized data,'' in \emph{Proc. 20th Int. Conf. Artif. Intell. Statist. (AISTATS)}, 2017, pp. 1273--1282.
+
+\bibitem[{McMahan et al.(2018)}]{mcmahan18}
+H. B. McMahan, D. Ramage, K. Talwar, and L. Zhang, ``Learning differentially private recurrent language models,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2018.
+
+\bibitem[{McNemar(1947)}]{mcnemar}
+Q. McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol. 12, no. 2, pp. 153--157, 1947.
+
+\bibitem[{Mehta et al.(2022)}]{mehta}
+H. Mehta, W. Krichene, A. Thakurta, A. Kurakin, and A. Cutkosky, ``Differentially private image classification from features,'' arXiv:2211.13403, 2022.
+
+\bibitem[{Menon et al.(2021)}]{menon}
+A. K. Menon \emph{et al.}, ``Long-tail learning via logit adjustment,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2021.
+
+\bibitem[{Mironov(2017)}]{mironov}
+I. Mironov, ``R\'enyi differential privacy,'' in \emph{Proc. IEEE Comput. Secur. Found. Symp. (CSF)}, 2017, pp. 263--275.
+
+\bibitem[{Mohammadi et al.(2026)}]{mohammadi}
+M. Mohammadi \emph{et al.}, ``Differential privacy for medical deep learning: Methods, tradeoffs, and deployment implications,'' \emph{npj Digit. Med.}, vol. 9, no. 1, 2026, doi: 10.1038/s41746-025-02280-z.
+
+\bibitem[{Ogier du Terrail et al.(2022)}]{flamby}
+J. Ogier du Terrail \emph{et al.}, ``FLamby: Datasets and benchmarks for cross-silo federated learning in realistic healthcare settings,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS), Datasets and Benchmarks Track}, 2022.
+
+\bibitem[{Ribeiro et al.(2016)}]{lime}
+M. T. Ribeiro, S. Singh, and C. Guestrin, ``Why should I trust you? Explaining the predictions of any classifier,'' in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.}, 2016, pp. 1135--1144.
+
+\bibitem[{Rong et al.(2022)}]{road}
+Y. Rong, T. Leemann, V. Borisov, G. Kasneci, and E. Kasneci, ``A consistent and efficient evaluation strategy for attribution methods,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, 2022, pp. 18770--18795.
+
+\bibitem[{Ronneberger et al.(2015)}]{unet}
+O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional networks for biomedical image segmentation,'' in \emph{Proc. Med. Image Comput. Comput.-Assist. Interv. (MICCAI)}, 2015, pp. 234--241.
+
+\bibitem[{Satopaa et al.(2011)}]{kneedle}
+V. Satopaa, J. Albrecht, D. Irwin, and B. Raghavan, ``Finding a `kneedle' in a haystack: Detecting knee points in system behavior,'' in \emph{Proc. 31st Int. Conf. Distrib. Comput. Syst. Workshops}, 2011, pp. 166--171.
+
+\bibitem[{Selvaraju et al.(2017)}]{gradcam}
+R. R. Selvaraju \emph{et al.}, ``Grad-CAM: Visual explanations from deep networks via gradient-based localization,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, 2017, pp. 618--626.
+
+\bibitem[{Simeoni et al.(2025)}]{dinov3}
+O. Sim\'eoni \emph{et al.}, ``DINOv3,'' arXiv:2508.10104, 2025.
+
+\bibitem[{Steiner et al.(2022)}]{steiner}
+A. Steiner \emph{et al.}, ``How to train your ViT? Data, augmentation, and regularization in vision transformers,'' \emph{Trans. Mach. Learn. Res.}, 2022.
+
+\bibitem[{Sundararajan et al.(2017)}]{ig}
+M. Sundararajan, A. Taly, and Q. Yan, ``Axiomatic attribution for deep networks,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, 2017, pp. 3319--3328.
+
+\bibitem[{Ward et al.(2024)}]{ward}
+A. Ward \emph{et al.}, ``Creating an empirical dermatology dataset through crowdsourcing with web search advertisements,'' \emph{JAMA Netw. Open}, 2024.
+
+\bibitem[{Woo et al.(2023)}]{convnextv2}
+S. Woo \emph{et al.}, ``ConvNeXt V2: Co-designing and scaling ConvNets with masked autoencoders,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2023, pp. 16133--16142.
+
+\bibitem[{World Health Organization(2025)}]{who}
+World Health Organization, ``Skin diseases as a global public health priority,'' Executive Board, 156th session, Document EB156(24), Feb. 2025.
+
+\bibitem[{Yan et al.(2026)}]{dermfm}
+S. Yan \emph{et al.}, ``A vision language foundation model for zero shot clinical collaboration and automated concept discovery in dermatology,'' arXiv:2602.10624, 2026.
+
+\bibitem[{Zuiderveld(1994)}]{clahe}
+K. Zuiderveld, ``Contrast limited adaptive histogram equalization,'' in \emph{Graphics Gems IV}. Academic Press, 1994, pp. 474--485.
+
+\end{thebibliography}
+
+\end{document}
